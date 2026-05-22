@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "trail": {
+      "command": ".venv/bin/trail-mcp",
+      "args": ["--root", "trail/mcp"]
+    }
+  }
+}

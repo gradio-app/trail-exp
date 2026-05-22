@@ -1,0 +1,26 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+/trail/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# node
+node_modules/
+.svelte-kit/
+ui/build/
+ui/.svelte-kit/
+
+# editor / os
+.DS_Store
+.idea/
+.vscode/
+
+# claude code (local-only settings)
+.claude/settings.local.json

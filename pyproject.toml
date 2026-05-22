@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trail"
+version = "0.0.0"
+description = "an agent-native SDK for building data UIs from typed schemas"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "pngwn", email = "hello@pngwn.io" }]
+license = { text = "Apache-2.0" }
+dependencies = [
+  "pydantic>=2.6",
+  "huggingface_hub>=1.16",
+  "fastmcp>=2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+trail = "trail.__main__:main"
+trail-mcp = "trail.mcp:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trail"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"ui/build" = "trail/ui_dist"
+
+[tool.pyright]
+include = ["src", "tests"]
+extraPaths = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

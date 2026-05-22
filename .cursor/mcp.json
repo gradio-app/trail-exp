@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "trail": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/trail-mcp",
+      "args": ["--root", "${workspaceFolder}/trail/mcp"]
+    }
+  }
+}

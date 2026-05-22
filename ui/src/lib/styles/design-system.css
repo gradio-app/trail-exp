@@ -1,0 +1,313 @@
+/*
+ * Editorial design system — ported from label-explore design bundle.
+ * Palette: warm paper neutrals + two restrained accents (amber, sage)
+ *          + plum for safety/error states.
+ * Type:    Inter Tight (sans), Source Serif 4 (serif accents),
+ *          JetBrains Mono (timestamps / IDs / kbd).
+ * Layout:  three-zone scaffold (rail · focus · context), no infinite canvas.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+	--paper: oklch(0.985 0.004 75);
+	--paper-2: oklch(0.97 0.005 75);
+	--paper-3: oklch(0.945 0.006 75);
+	--ink: oklch(0.18 0.01 60);
+	--ink-2: oklch(0.32 0.01 60);
+	--graphite: oklch(0.55 0.01 60);
+	--mute: oklch(0.7 0.008 60);
+	--hair: oklch(0.92 0.005 75);
+	--hair-2: oklch(0.88 0.006 75);
+
+	--amber: oklch(0.68 0.12 60);
+	--amber-soft: oklch(0.92 0.04 70);
+	--amber-edge: oklch(0.78 0.1 60);
+	--amber-border: oklch(0.85 0.05 70);
+	--amber-ink: oklch(0.32 0.06 60);
+
+	--sage: oklch(0.62 0.06 160);
+	--sage-soft: oklch(0.94 0.025 160);
+	--sage-edge: oklch(0.74 0.05 160);
+	--sage-border: oklch(0.84 0.03 160);
+	--sage-ink: oklch(0.32 0.04 160);
+
+	--plum: oklch(0.5 0.06 320);
+	--plum-soft: oklch(0.94 0.025 320);
+	--plum-edge: oklch(0.68 0.05 320);
+	--plum-border: oklch(0.85 0.03 320);
+	--plum-ink: oklch(0.34 0.05 320);
+
+	--sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+	--serif: 'Source Serif 4', Georgia, serif;
+	--mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	--r-sm: 4px;
+	--r-md: 6px;
+	--r-lg: 10px;
+
+	--scaffold-rail: 240px;
+	--scaffold-context: 320px;
+	--topbar-h: 44px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--sans);
+	font-size: 13px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	font-feature-settings: 'ss01', 'cv11';
+}
+
+button {
+	font-family: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+::selection {
+	background: var(--amber-soft);
+	color: var(--ink);
+}
+
+/* Primitives — buttons, kbd, tag, chip */
+
+.ds-btn {
+	height: 28px;
+	padding: 0 10px;
+	border: 1px solid var(--hair);
+	background: var(--paper);
+	border-radius: var(--r-md);
+	font-size: 12px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--ink-2);
+	transition:
+		background 120ms ease,
+		border-color 120ms ease;
+}
+.ds-btn:hover {
+	background: var(--paper-2);
+	border-color: var(--hair-2);
+}
+.ds-btn.primary {
+	background: var(--ink);
+	color: var(--paper);
+	border-color: var(--ink);
+}
+.ds-btn.primary:hover {
+	background: var(--ink-2);
+}
+.ds-btn.ghost {
+	border-color: transparent;
+}
+.ds-btn.ghost:hover {
+	border-color: var(--hair);
+}
+
+.ds-kbd {
+	font-family: var(--mono);
+	font-size: 10.5px;
+	padding: 1px 5px;
+	border: 1px solid var(--hair);
+	border-bottom-width: 2px;
+	border-radius: 3px;
+	color: var(--graphite);
+	background: var(--paper);
+}
+
+.ds-tag {
+	font-family: var(--mono);
+	font-size: 10.5px;
+	padding: 2px 6px;
+	border-radius: 3px;
+	background: var(--paper-3);
+	color: var(--graphite);
+	letter-spacing: 0.02em;
+}
+
+.ds-label-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11.5px;
+	padding: 2px 8px 2px 6px;
+	border-radius: 999px;
+	background: var(--amber-soft);
+	color: var(--amber-ink);
+	border: 1px solid var(--amber-border);
+	font-family: var(--sans);
+}
+.ds-label-chip.sage {
+	background: var(--sage-soft);
+	color: var(--sage-ink);
+	border-color: var(--sage-border);
+}
+.ds-label-chip.plum {
+	background: var(--plum-soft);
+	color: var(--plum-ink);
+	border-color: var(--plum-border);
+}
+.ds-label-chip.ink {
+	background: var(--paper-3);
+	color: var(--ink-2);
+	border-color: var(--hair-2);
+}
+.ds-label-chip .dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.6;
+}
+
+/* Type accents */
+
+.ds-section-title {
+	font-family: var(--serif);
+	font-style: italic;
+	font-weight: 400;
+	font-size: 12px;
+	color: var(--graphite);
+	letter-spacing: 0.01em;
+}
+
+.ds-eyebrow {
+	font-family: var(--mono);
+	font-size: 10px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--mute);
+}
+
+/* Scroll containers */
+
+.ds-scroll {
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--hair-2) transparent;
+}
+.ds-scroll::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+.ds-scroll::-webkit-scrollbar-thumb {
+	background: var(--hair-2);
+	border-radius: 4px;
+}
+.ds-scroll::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+/* Status dot */
+
+.ds-status-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	display: inline-block;
+}
+.ds-status-dot.unlabeled {
+	background: var(--hair-2);
+}
+.ds-status-dot.in-progress {
+	background: var(--amber);
+}
+.ds-status-dot.done {
+	background: var(--sage);
+}
+.ds-status-dot.flagged {
+	background: var(--plum);
+}
+
+/* Form primitives */
+
+.ds-input {
+	width: 100%;
+	padding: 6px 8px;
+	border: 1px solid var(--hair);
+	border-radius: var(--r-sm);
+	background: var(--paper);
+	font: inherit;
+	color: inherit;
+	outline: none;
+}
+.ds-input:focus {
+	border-color: var(--ink);
+}
+textarea.ds-input {
+	resize: vertical;
+	min-height: 64px;
+	font-family: var(--serif);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.ds-choice-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.ds-choice {
+	padding: 4px 10px;
+	border: 1px solid var(--hair);
+	border-radius: 999px;
+	font-size: 12px;
+	background: var(--paper);
+	color: var(--ink-2);
+	cursor: pointer;
+	transition: all 120ms ease;
+}
+.ds-choice:hover {
+	border-color: var(--graphite);
+}
+.ds-choice.on {
+	background: var(--ink);
+	color: var(--paper);
+	border-color: var(--ink);
+}
+
+.ds-scale {
+	display: flex;
+	gap: 4px;
+}
+.ds-scale .pip {
+	flex: 1;
+	height: 28px;
+	border: 1px solid var(--hair);
+	border-radius: var(--r-sm);
+	background: var(--paper);
+	font-family: var(--mono);
+	font-size: 11px;
+	color: var(--graphite);
+	cursor: pointer;
+}
+.ds-scale .pip:hover {
+	background: var(--paper-2);
+}
+.ds-scale .pip.on {
+	background: var(--ink);
+	color: var(--paper);
+	border-color: var(--ink);
+}
+
+.ds-quote {
+	font-family: var(--serif);
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--ink-2);
+	border-left: 2px solid var(--hair-2);
+	padding-left: 12px;
+}
